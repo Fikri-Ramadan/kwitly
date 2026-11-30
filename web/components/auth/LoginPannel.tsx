@@ -16,9 +16,13 @@ import { safeNext } from "@/lib/utils";
 import { LoginSearchType, LoginTabType } from "@/app/(auth)/sign-in/page";
 
 
-interface LoginPannelProps extends LoginSearchType { };
+interface LoginPannelProps extends LoginSearchType {
+  setTab: (tab: LoginTabType) => void;
+};
 
-export default function LoginPannel({ tab = 'password', error, next }: LoginPannelProps) {
+export default function LoginPannel({ tab = 'password', error, next }: LoginSearchType) {
+  const [activeTab, setTab] = useState<LoginTabType>(tab);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
@@ -50,7 +54,8 @@ export default function LoginPannel({ tab = 'password', error, next }: LoginPann
       </AnimatePresence>
 
       <LoginTabs
-        tab={tab}
+        tab={activeTab}
+        setTab={setTab}
         error={error}
         next={next}
       />
@@ -58,17 +63,9 @@ export default function LoginPannel({ tab = 'password', error, next }: LoginPann
   );
 }
 
-function LoginTabs({ tab, error, next }: LoginPannelProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-
+function LoginTabs({ tab, setTab, error, next }: LoginPannelProps) {
   const handleChange = (value: LoginTabType) => {
-    const params = new URLSearchParams();
-    params.set('tab', value);
-    if (error) params.set('error', error.toString());
-    if (next) params.set('next', next);
-
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    setTab(value);
   };
 
   return (
@@ -115,7 +112,7 @@ function LoginTabs({ tab, error, next }: LoginPannelProps) {
                 exit={{ opacity: 0, x: 12 }}
                 transition={{ duration: 0.18, ease: "easeInOut" }}
               >
-                <TabsPassword tab={tab} next={next} />
+                <TabsPassword tab={tab} setTab={setTab} next={next} />
               </motion.div>
             </TabsContent>
           )}
@@ -128,7 +125,7 @@ function LoginTabs({ tab, error, next }: LoginPannelProps) {
                 exit={{ opacity: 0, x: -12 }}
                 transition={{ duration: 0.18, ease: "easeInOut" }}
               >
-                <TabsMagicLink tab={tab} error={error} next={next} />
+                <TabsMagicLink tab={tab} setTab={setTab} error={error} next={next} />
               </motion.div>
             </TabsContent>
           )}
@@ -138,11 +135,10 @@ function LoginTabs({ tab, error, next }: LoginPannelProps) {
   );
 }
 
-function TabsPassword({ tab, error, next }: LoginPannelProps) {
+function TabsPassword({ setTab, next }: LoginPannelProps) {
   const [state, setState] = useState<FormState>(undefined);
   const [isPending, setIsPending] = useState<boolean>(false);
   const router = useRouter();
-  const pathname = usePathname();
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -237,12 +233,7 @@ function TabsPassword({ tab, error, next }: LoginPannelProps) {
             variant={'outline'}
             className={'w-full py-6! font-bold text-black/80'}
             onClick={() => {
-              const params = new URLSearchParams();
-              params.set('tab', 'magiclink');
-              if (error) params.set('error', error.toString());
-              if (next) params.set('next', next);
-
-              router.push(`${pathname}?${params.toString()}`, { scroll: false });
+              setTab('magiclink');
             }}
           >Kirim magic link ke email</Button>
           <div className="text-center mt-2 text-muted font-medium">Belum punya akun? <Link href={'/sign-up'} className="text-primary font-bold opacity-80 hover:opacity-90">Daftar</Link></div>
@@ -253,7 +244,7 @@ function TabsPassword({ tab, error, next }: LoginPannelProps) {
   );
 }
 
-function TabsMagicLink({ tab, error, next }: LoginPannelProps) {
+function TabsMagicLink({ setTab, error, next }: LoginPannelProps) {
   const [state, setState] = useState<FormState>(undefined);
   const [isPending, setIsPending] = useState(false);
   const router = useRouter();
@@ -291,7 +282,6 @@ function TabsMagicLink({ tab, error, next }: LoginPannelProps) {
     });
 
     const params = new URLSearchParams();
-    if (tab) params.set('tab', tab);
     if (next) params.set('next', next);
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
     form.reset();
@@ -344,12 +334,7 @@ function TabsMagicLink({ tab, error, next }: LoginPannelProps) {
               variant={'ghost'}
               className='text-[12px] text-primary font-bold px-0 hover:bg-transparent hover:text-primary hover:opacity-90 lg:text-sm'
               onClick={() => {
-                const params = new URLSearchParams();
-                params.set('tab', 'password');
-                if (error) params.set('error', error.toString());
-                if (next) params.set('next', next);
-
-                router.push(`${pathname}?${params.toString()}`, { scroll: false });
+                setTab('password');
               }}
             >
               Masuk dengan password
