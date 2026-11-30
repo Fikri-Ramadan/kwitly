@@ -1,13 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { UserAvatarProps } from '@/lib/definitions';
 import { avatarColor, avatarName, cn } from '@/lib/utils';
-
-interface UserAvatarProps {
-  name?: string | null;
-  email?: string | null;
-  src?: string | null;
-  className?: string;
-  fallbackClassName?: string;
-}
 
 export default function UserAvatar({
   name,

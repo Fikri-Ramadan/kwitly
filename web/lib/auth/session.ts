@@ -39,7 +39,7 @@ export const getSession = cache(async () => {
   if (res.status === 401 && rt) return { isAuth: true };
 
   const data = await res.json();
-  return { userId: data.userId, fullName: data.fullName, company: data.company };
+  return { userId: data.userId, fullName: data.fullName, email: data.user.email, company: data.company };
 });
 
 export const hasSession = cache(async () => {

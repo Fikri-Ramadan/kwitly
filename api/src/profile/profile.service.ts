@@ -10,7 +10,8 @@ export class ProfileService {
 
   async getById(id: string) {
     const profile = await this.prisma.profile.findUnique({
-      where: { userId: id }
+      where: { userId: id },
+      include: { user: { select: { email: true, emailVerified: true } } }
     });
     if (!profile) throw new BadRequestException('Profile not found.');
     return profile;

@@ -59,3 +59,11 @@ export const AVATAR_COLOR_PALETTE = [
   { bg: 'bg-rose-100', text: 'text-rose-800' },
   { bg: 'bg-cyan-100', text: 'text-cyan-800' },
 ] as const;
+
+export interface UserAvatarProps {
+  name?: string | null;
+  email?: string | null;
+  src?: string | null;
+  className?: string;
+  fallbackClassName?: string;
+}
