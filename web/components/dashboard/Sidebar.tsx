@@ -17,7 +17,7 @@ export default function Sidebar({fullName, company}: SidebarProps) {
 
   return (
     <div
-      className="flex-1 flex flex-col justify-between bg-ink w-full max-w-[250px] min-h-screen"
+      className="sticky top-0 h-screen w-full max-w-[250px] flex-1 flex flex-col justify-between bg-ink"
       style={{
         backgroundImage: `
           radial-gradient(480px 320px at 120% 0%, rgba(45, 212, 191, 0.28), transparent 40%)
