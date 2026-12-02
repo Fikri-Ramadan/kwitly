@@ -52,7 +52,7 @@ export function ProfileDropdown({ src, name, email }: ProfileDropdownProps) {
               size="icon"
               className="size-14 rounded-full aria-expanded:border-2 aria-expanded:border-primary"
             >
-              <UserAvatar src={src} name={name} className="size-12" />
+              <UserAvatar src={src} name={name} className="size-11" />
             </Button>
           }
         />
