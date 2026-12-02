@@ -39,6 +39,13 @@ export function avatarColor(seed?: string | null) {
   return AVATAR_COLOR_PALETTE[index];
 }
 
+export const formatCurrency = (rawCurr: number, maximumFraction: number, minimumFraction: number = 0) =>
+  new Intl.NumberFormat('id-ID', {
+    minimumFractionDigits: minimumFraction,
+    maximumFractionDigits: maximumFraction,
+  }).format(rawCurr);
+;
+
 export const signupFormSchema = z
   .object({
     name: z

@@ -67,3 +67,10 @@ export interface UserAvatarProps {
   className?: string;
   fallbackClassName?: string;
 }
+
+export const dateOptions = {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+} as const;
