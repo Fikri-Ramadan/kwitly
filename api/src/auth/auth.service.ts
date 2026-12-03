@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { UserService } from '../user/user.service.js';
 import bcrypt from 'bcryptjs';
 import { JwtService } from '@nestjs/jwt';
@@ -50,11 +50,26 @@ export class AuthService {
   }
 
   async register(data: RegisterDto) {
-    await this.userService.create(
-      data.email,
-      await bcrypt.hash(data.password, BCRYPT_ROUNDS),
-      data.name, data.company
-    );
+    const user = await this.userService.findByEmail(data.email);
+
+    if (user?.emailVerified) throw new ConflictException('This email is already registered. Please sign in using a magic link, or set a password via "Forgot password".');
+
+    const hashedPassword = await bcrypt.hash(data.password, BCRYPT_ROUNDS);
+    if (user) {
+      await this.userService.upsertUnverifiedEmail(
+        user.id,
+        hashedPassword,
+        data.name,
+        data.company
+      );
+    } else {
+      await this.userService.create(
+        data.email,
+        hashedPassword,
+        data.name,
+        data.company
+      );
+    }
   }
 
   async resendMail(type: OneTimeType, email: string) {

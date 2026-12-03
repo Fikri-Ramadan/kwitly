@@ -37,6 +37,21 @@ export class UserService {
     });
   }
 
+  async upsertUnverifiedEmail(userId: string, password: string, name: string, company?: string) {
+    return await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        password,
+        profile: {
+          update: {
+            fullName: name,
+            ...(company && { company })
+          },
+        }
+      },
+    });
+  }
+
   async findByEmail(email: string) {
     const user = await this.prisma.user.findUnique({ where: { email } });
     if (!user) throw new HttpException('User not found', HttpStatus.NOT_FOUND);

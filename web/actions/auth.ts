@@ -47,7 +47,7 @@ export async function signUp(formData: FormData): Promise<FormState> {
   });
 
   if (!res.ok) {
-    if (res.status === 409) return { success: false, message: `Email ${rawData.email} sudah terdaftar.` };
+    if (res.status === 409) return { success: false, message: 'Email sudah terdaftar. Silakan masuk dengan magic link, atau atur password lewat "Lupa password".' };
     if (res.status === 429) return { success: false, message: TOO_MANY };
     return { success: false, message: res.message };
   }
