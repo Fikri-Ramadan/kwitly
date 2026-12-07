@@ -5,13 +5,13 @@ import { Button } from "../ui/button";
 
 export default function FollowUpCard() {
   return (
-    <Card className="flex-2/5 h-96 rounded-xl border-0 p-5">
+    <Card className="flex-2/5 rounded-xl border-0 p-5">
       <CardHeader className="px-0 flex justify-between items-center">
         <span className="font-bold text-base">Perlu ditindaklanjuti</span>
         <span className="px-3 py-0.5 font-bold text-xs bg-danger-bg text-danger-fg rounded-xl">3</span>
       </CardHeader>
       <Separator className={'h-[0.5px]!'} />
-      <CardContent className="px-0 space-y-5">
+      <CardContent className="px-0 space-y-7">
         <div className="flex justify-start items-start gap-3">
           <div className="p-2.5 text-danger-fg bg-danger-bg rounded-md">
             <TriangleExclamationPoint className="size-5" />
