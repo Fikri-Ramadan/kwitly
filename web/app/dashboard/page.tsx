@@ -1,6 +1,10 @@
+import FollowUpCard from "@/components/dashboard/FollowUpCard";
 import InvoiceInfo from "@/components/dashboard/InvoiceInfo";
 import { ProfileDropdown } from "@/components/dashboard/ProfileDropdown";
+import RecurringAndActivityCard from "@/components/dashboard/RecurringAndActivityCard";
+import { RevenueBarChart } from "@/components/dashboard/RevenueBarChart";
 import SearchBar from "@/components/dashboard/SearchBar";
+import { TableInvoice } from "@/components/dashboard/TableInvoice";
 import { Button } from "@/components/ui/button";
 import { getSession } from "@/lib/auth/session";
 import { dateOptions } from "@/lib/definitions";
@@ -29,7 +33,7 @@ export default async function DashboardPage() {
         <div className="flex items-center gap-2">
           <Button
             variant={'outline'}
-            className={'px-4 py-5'}
+            className={'px-4 py-5 border'}
           >
             <ArrowDownToLine className="size-3" /> Ekspor laporan
           </Button>
@@ -42,6 +46,16 @@ export default async function DashboardPage() {
       </div>
 
       <InvoiceInfo />
+
+      <div className="flex items-start gap-4">
+        <RevenueBarChart />
+        <FollowUpCard />
+      </div>
+
+      <div className="flex items-start gap-4">
+        <TableInvoice />
+        <RecurringAndActivityCard />
+      </div>
     </div>
   );
 }

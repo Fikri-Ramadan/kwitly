@@ -23,7 +23,7 @@ export default function FollowUpCard() {
                 INV-2026-0042 . Rp 4.200.000
               </div>
             </div>
-            <Button className={'w-fit px-2.5 py-4.5 text-[13px] text-primary bg-primary-tint font-bold shadow-none'}>
+            <Button className={'w-fit px-2.5 py-4.5 text-[13px] text-primary bg-primary-tint font-bold shadow-none hover:bg-primary/20'}>
               <Send className="size-3.5" /> Kirim pengingat
             </Button>
           </div>

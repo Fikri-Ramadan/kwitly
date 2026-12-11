@@ -12,7 +12,7 @@ interface SidebarProps {
   company?: string;
 }
 
-export default function Sidebar({fullName, company}: SidebarProps) {
+export default function Sidebar({ fullName, company }: SidebarProps) {
   const pathname = usePathname();
 
   return (
@@ -30,19 +30,26 @@ export default function Sidebar({fullName, company}: SidebarProps) {
         </div>
 
         <div className="mt-2 px-5 flex flex-col gap-1 text-nav-muted font-semibold">
-          {SIDE_LINKS.map((link, index) => (
-            <Link
-              key={index}
-              href={link.href}
-              className={cn(
-                'flex items-center gap-3 text-sm p-3 rounded-md border-l-3 border-transparent',
-                pathname === link.href && 'text-white bg-primary-deep/30 border-primary-accent-on-dark'
-              )}
-            >
-              {<link.Icon className="size-5" />}
-              {link.label}
-            </Link>
-          ))}
+          {SIDE_LINKS.map((link) => {
+            const isActive =
+              link.href === '/dashboard'
+                ? pathname === '/dashboard'
+                : pathname === link.href || pathname.startsWith(`${link.href}`);
+
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'flex items-center gap-3 text-sm p-3 rounded-md border-l-3 border-transparent',
+                  isActive && 'text-white bg-primary-deep/30 border-primary-accent-on-dark'
+                )}
+              >
+                <link.Icon className="size-5" />
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
       </div>
 

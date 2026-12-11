@@ -1,5 +1,5 @@
 import Logo from "@/components/Logo";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import { ArrowLeft, Plus, RefreshCcw, User } from "lucide-react";
 import Link from "next/link";
@@ -51,7 +51,7 @@ export default function NotFound() {
             <span className="font-bold text-sm text-muted">Mungkin Anda mencari</span>
             <div className="mt-2 flex justify-center gap-2 flex-wrap">
               <Link
-                href="/dashboard/invoices/create"
+                href="/dashboard/invoices/new"
                 className={cn(buttonVariants({ variant: 'outline', size: 'xs' }), "py-5! px-4 font-bold rounded-full border md:py-6!")}
               >
                 <Plus /> buat invoice
