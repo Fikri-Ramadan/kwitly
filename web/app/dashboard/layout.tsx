@@ -9,7 +9,7 @@ export default async function DashboardLayout({ children }: Readonly<{
   if (!session) return redirect('/sign-in');
 
   return (
-    <div className="flex-1 min-h-screen flex font-sans">
+    <div className="flex-1 min-h-screen flex font-sans bg-canvas">
       <Sidebar fullName={session.fullName} company={session.company} />
       <div className="flex-1">
         {children}

@@ -1,6 +1,7 @@
 import { formatCurrency } from "@/lib/utils";
 import { cn } from "cn";
 import { CircleCheck, Clock, Pen, TriangleExclamationPoint } from "lucide-react";
+import { Card } from "../ui/card";
 
 const Icons = {
   pending: Clock,
@@ -33,7 +34,7 @@ interface InvoiceInfoCardProps {
 export default function InvoiceInfoCard({ type, title, amount, invoiceAmount }: InvoiceInfoCardProps) {
   const Icon = Icons[type];
   return (
-    <div className={cn('flex-1 flex flex-col justify-between h-40 p-5 border-[1.5px] rounded-xl shadow-xs', borderColors[type])}>
+    <Card className={cn('flex-1 flex flex-col justify-between h-40 p-5 border-[1.5px]', borderColors[type])}>
       <div className="flex justify-between items-center">
         <p className="max-w-2/3 text-[13px] leading-4 font-semibold text-muted">{title}</p>
         <span className={cn('p-2.5 rounded-md', iconColors[type])}>
@@ -54,6 +55,6 @@ export default function InvoiceInfoCard({ type, title, amount, invoiceAmount }: 
       {type === 'draft' && (
         <span className="font-medium text-[13px] text-muted/90">Belum dikirim</span>
       )}
-    </div>
+    </Card>
   );
 }
