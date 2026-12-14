@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 
-export default function ClientCard() {
+export default function ChooseClientCard() {
   return (
     <Card className="p-5.5">
       <div className="flex items-center gap-3">

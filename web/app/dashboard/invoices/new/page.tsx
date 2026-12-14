@@ -1,12 +1,8 @@
 import BreadCrumbComp from "@/components/BreadCrumbComp";
-import ClientCard from "@/components/dashboard/invoice/ClientCard";
+import ChooseClientCard from "@/components/dashboard/invoice/ChooseClientCard";
+import ChooseProductCard from "@/components/dashboard/invoice/ChooseProductCard";
 import { ProfileDropdown } from "@/components/dashboard/ProfileDropdown";
 import SearchBar from "@/components/dashboard/SearchBar";
-import UserAvatar from "@/components/dashboard/UserAvatar";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 import { getSession } from "@/lib/auth/session";
 import { redirect } from "next/navigation";
 
@@ -32,13 +28,11 @@ export default async function NewInvoicePage() {
       </div>
 
       <div className="flex items-start justify-between gap-5">
-        <div className="flex-3/5 space-y-4">
-          <ClientCard />
-          <Card>
-            asd
-          </Card>
+        <div className="flex-3/5 space-y-4 mb-100">
+          <ChooseClientCard />
+          <ChooseProductCard />
         </div>
-        <div className="flex-2/5 border border-red-500">asd</div>
+        <div className="sticky top-6 self-start flex-2/5 border border-red-500">asd</div>
       </div>
     </div>
   );
