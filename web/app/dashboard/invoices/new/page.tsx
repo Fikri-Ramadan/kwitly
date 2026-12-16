@@ -1,6 +1,7 @@
 import BreadCrumbComp from "@/components/BreadCrumbComp";
 import ChooseClientCard from "@/components/dashboard/invoice/ChooseClientCard";
 import ChooseProductCard from "@/components/dashboard/invoice/ChooseProductCard";
+import TaxNoteCard from "@/components/dashboard/invoice/TaxNoteCard";
 import { ProfileDropdown } from "@/components/dashboard/ProfileDropdown";
 import SearchBar from "@/components/dashboard/SearchBar";
 import { getSession } from "@/lib/auth/session";
@@ -31,6 +32,7 @@ export default async function NewInvoicePage() {
         <div className="flex-3/5 space-y-4 mb-100">
           <ChooseClientCard />
           <ChooseProductCard />
+          <TaxNoteCard />
         </div>
         <div className="sticky top-6 self-start flex-2/5 border border-red-500">asd</div>
       </div>
