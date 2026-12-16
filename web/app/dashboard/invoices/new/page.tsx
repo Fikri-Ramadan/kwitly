@@ -1,6 +1,7 @@
 import BreadCrumbComp from "@/components/BreadCrumbComp";
 import ChooseClientCard from "@/components/dashboard/invoice/ChooseClientCard";
 import ChooseProductCard from "@/components/dashboard/invoice/ChooseProductCard";
+import RecurringCard from "@/components/dashboard/invoice/RecurringCard";
 import TaxNoteCard from "@/components/dashboard/invoice/TaxNoteCard";
 import { ProfileDropdown } from "@/components/dashboard/ProfileDropdown";
 import SearchBar from "@/components/dashboard/SearchBar";
@@ -33,6 +34,7 @@ export default async function NewInvoicePage() {
           <ChooseClientCard />
           <ChooseProductCard />
           <TaxNoteCard />
+          <RecurringCard />
         </div>
         <div className="sticky top-6 self-start flex-2/5 border border-red-500">asd</div>
       </div>
