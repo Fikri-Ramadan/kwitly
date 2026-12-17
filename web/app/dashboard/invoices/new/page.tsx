@@ -1,6 +1,7 @@
 import BreadCrumbComp from "@/components/BreadCrumbComp";
 import ChooseClientCard from "@/components/dashboard/invoice/ChooseClientCard";
 import ChooseProductCard from "@/components/dashboard/invoice/ChooseProductCard";
+import InvoiceActiveBar from "@/components/dashboard/invoice/InvoiceActionBar";
 import InvoicePreview from "@/components/dashboard/invoice/InvoicePreview";
 import RecurringCard from "@/components/dashboard/invoice/RecurringCard";
 import TaxNoteCard from "@/components/dashboard/invoice/TaxNoteCard";
@@ -30,7 +31,7 @@ export default async function NewInvoicePage() {
         <h2 className="text-[28px] font-bold">Buat invoice baru</h2>
       </div>
 
-      <div className="flex justify-between gap-5 mb-200">
+      <div className="flex justify-between gap-5">
         <div className="max-w-[63%] w-full space-y-4">
           <ChooseClientCard />
           <ChooseProductCard />
@@ -47,6 +48,8 @@ export default async function NewInvoicePage() {
           <InvoicePreview />
         </div>
       </div>
+
+      <InvoiceActiveBar />
     </div>
   );
 }
