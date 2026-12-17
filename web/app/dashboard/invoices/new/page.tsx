@@ -1,6 +1,7 @@
 import BreadCrumbComp from "@/components/BreadCrumbComp";
 import ChooseClientCard from "@/components/dashboard/invoice/ChooseClientCard";
 import ChooseProductCard from "@/components/dashboard/invoice/ChooseProductCard";
+import InvoicePreview from "@/components/dashboard/invoice/InvoicePreview";
 import RecurringCard from "@/components/dashboard/invoice/RecurringCard";
 import TaxNoteCard from "@/components/dashboard/invoice/TaxNoteCard";
 import { ProfileDropdown } from "@/components/dashboard/ProfileDropdown";
@@ -29,14 +30,22 @@ export default async function NewInvoicePage() {
         <h2 className="text-[28px] font-bold">Buat invoice baru</h2>
       </div>
 
-      <div className="flex items-start justify-between gap-5">
-        <div className="flex-3/5 space-y-4 mb-100">
+      <div className="flex justify-between gap-5 mb-200">
+        <div className="max-w-[63%] w-full space-y-4">
           <ChooseClientCard />
           <ChooseProductCard />
           <TaxNoteCard />
           <RecurringCard />
         </div>
-        <div className="sticky top-6 self-start flex-2/5 border border-red-500">asd</div>
+
+        <div className="max-w-[37%] w-full sticky self-start top-6 space-y-2">
+          <div className="flex justify-between items-center">
+            <span className="text-base font-bold">Pratinjau</span>
+            <span className="text-[13px] text-muted/90">Diperbarui langsung</span>
+          </div>
+
+          <InvoicePreview />
+        </div>
       </div>
     </div>
   );
