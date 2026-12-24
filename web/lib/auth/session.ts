@@ -1,9 +1,8 @@
 import 'server-only';
-import { cookies, headers } from 'next/headers';
+import { cookies } from 'next/headers';
 import { AT, RT, cookieBase, decryptCookie, encryptCookie } from './cookies';
-import { clientHeaders } from './client-headers';
 import { cache } from 'react';
-import { authFetch } from './auth-fetch';
+import { authPost } from './auth-fetch';
 
 export async function setSession(t: { accessToken: string; refreshToken: string; expiresIn: number; refreshExpiresIn: number; }) {
   const jar = await cookies();
@@ -17,7 +16,7 @@ export async function removeSession() {
   const jar = await cookies();
   const rt = (await decryptCookie(jar.get(RT)?.value))?.refreshToken;
   if (rt) {
-    await authFetch('/auth/logout', { token: rt });
+    await authPost('/auth/logout', { token: rt });
   }
   jar.delete(AT);
   jar.delete(RT);

@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { UserAvatarProps } from '@/lib/definitions';
+import { UserAvatarProps } from '@/lib/types';
 import { avatarColor, avatarName, cn } from '@/lib/utils';
 
 export default function UserAvatar({

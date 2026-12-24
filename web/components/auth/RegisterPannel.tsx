@@ -5,12 +5,11 @@ import { Button } from "../ui/button";
 import { Field, FieldDescription, FieldLabel } from "../ui/field";
 import { InputGroup, InputGroupInput } from "../ui/input-group";
 import { motion } from 'framer-motion';
-import Logo from "../Logo";
 import { SubmitEvent, useState } from "react";
 import { signUp } from "@/actions/auth";
 import { toast } from "../ui/toast";
 import { useRouter } from "next/navigation";
-import { FormState } from "@/lib/definitions";
+import { FormState } from "@/lib/types";
 
 interface RegisterPannelProps {
   initialValues?: {

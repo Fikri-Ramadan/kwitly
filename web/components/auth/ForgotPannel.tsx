@@ -5,9 +5,8 @@ import { Field, FieldLabel } from "../ui/field";
 import { InputGroup, InputGroupInput } from "../ui/input-group";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import Logo from "../Logo";
 import { SubmitEvent, useState } from "react";
-import { FormState } from "@/lib/definitions";
+import { FormState } from "@/lib/types";
 import { toast } from "../ui/toast";
 import { forgotPassword } from "@/actions/auth";
 

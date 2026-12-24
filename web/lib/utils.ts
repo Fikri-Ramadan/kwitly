@@ -1,7 +1,8 @@
 import z from "zod";
 import { AVATAR_COLOR_PALETTE } from "./definitions";
+import { ClientDetails } from '@/lib/types';
 
-export { cn } from "cn"
+export { cn } from "cn";
 
 export const safeNext = (v?: string | null, fallback = '/dashboard'): string => {
   if (!v) return fallback;
@@ -96,3 +97,12 @@ export const resetPasswordSchema = z
     error: 'Konfirmasi password tidak cocok dengan password.',
     path: ['confirmPassword'],
   });
+
+export const calculateDueDate = (issueDate: Date, days: number): Date => {
+  const result = new Date(issueDate);
+  result.setDate(result.getDate() + days);
+  return result;
+};
+
+export const formatPaymentTerm = (client: Pick<ClientDetails, "paymentMethod" | "paymentTermDays">) =>
+  `${client.paymentMethod ? `${client.paymentMethod}, ` : ''}${client.paymentTermDays} hari`;

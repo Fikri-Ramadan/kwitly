@@ -18,7 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import UserAvatar from "./UserAvatar";
-import { UserAvatarProps } from "@/lib/definitions";
+import { UserAvatarProps } from "@/lib/types";
 import { logout } from "@/actions/auth";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";

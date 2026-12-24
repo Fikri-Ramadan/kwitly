@@ -4,12 +4,14 @@ import { Card } from "@/components/ui/card";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AnimatePresence, motion } from 'framer-motion';
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "cn";
+import { motion } from 'framer-motion';
 import { useState } from "react";
 
 export default function RecurringCard() {
   const [activeTab, setTab] = useState<'weekly' | 'monthly' | 'yearly'>('monthly');
+  const [isEnabled, setIsEnabled] = useState<boolean>(false);
 
   return (
     <Card className="p-5.5">
@@ -26,10 +28,10 @@ export default function RecurringCard() {
           <span className="font-semibold">Buat invoice berulang otomatis</span>
           <span className="text-muted/90 text-[13px] font-medium">Invoice berikutnya: {'1 Jan 2027'}</span>
         </div>
-        <Switch size={'md'} />
+        <Switch size={'md'} checked={isEnabled} onCheckedChange={setIsEnabled} />
       </div>
 
-      <TabsTerms tab={activeTab} setTab={setTab} />
+      <TabsTerms tab={activeTab} setTab={setTab} isEnabled={isEnabled} />
 
       <div className="flex gap-3">
 
@@ -42,6 +44,7 @@ export default function RecurringCard() {
                 name="anchorDay"
                 type="number"
                 defaultValue={1}
+                disabled={!isEnabled}
               />
             </InputGroup>
           </Field>
@@ -56,6 +59,7 @@ export default function RecurringCard() {
                 name="endDate"
                 type="date"
                 defaultValue={'Transfer BCA, 14 hari'}
+                disabled={!isEnabled}
               />
             </InputGroup>
           </Field>
@@ -67,15 +71,17 @@ export default function RecurringCard() {
   );
 }
 
-function TabsTerms({ tab, setTab }: { tab: string; setTab: (tab: 'weekly' | 'monthly' | 'yearly') => void; }) {
+function TabsTerms({ tab, setTab, isEnabled }: { tab: string; setTab: (tab: 'weekly' | 'monthly' | 'yearly') => void; isEnabled: boolean; }) {
   const handleChange = (value: 'weekly' | 'monthly' | 'yearly') => {
-    setTab(value);
-    // change next invoice date
+    if (isEnabled) {
+      setTab(value);
+      // change next invoice date
+    }
   };
 
   return (
     <Tabs
-      className="w-full px-4 lg:px-0"
+      className={cn('w-full px-4 lg:px-0', !isEnabled && 'opacity-60')}
       value={tab}
       onValueChange={handleChange}
     >
