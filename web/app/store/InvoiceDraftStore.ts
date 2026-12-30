@@ -1,8 +1,8 @@
-import { CreateInvoice } from "@/lib/types";
+import { InvoiceDraft } from "@/lib/types";
 import { calculateDueDate, formatPaymentTerm } from "@/lib/utils";
 import { create } from "zustand";
 
-const useStore = create<CreateInvoice>((set, get) => ({
+const useStore = create<InvoiceDraft>((set, get) => ({
   issueDate: new Date(),
   dueDate: new Date(),
   myClients: [],
@@ -28,14 +28,15 @@ const useStore = create<CreateInvoice>((set, get) => ({
       }));
     },
     setClient: (client) => {
-      set(() => ({
-        clientDetails: client
+      set((state) => ({
+        clientDetails: client,
+        dueDate: calculateDueDate(state.issueDate, client.paymentTermDays)
       }));
     },
     setMyClients: (clients) => {
       set(() => ({
         myClients: clients
-      }))
+      }));
     },
     setDefaultClient: (client) => {
       set((state) => ({
@@ -77,4 +78,4 @@ const useStore = create<CreateInvoice>((set, get) => ({
   }
 }));
 
-export const useCreateInvoice = useStore;
+export const useInvoiceDraft = useStore;

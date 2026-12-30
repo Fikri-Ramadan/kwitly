@@ -1,7 +1,5 @@
-import { verifyEmail } from "@/actions/auth";
 import VerifyPannel from "@/components/auth/VerifyPannel";
 import VerifyTokenClient from "@/components/auth/VerifyTokenClient";
-import { toast } from "@/components/ui/toast";
 import { getVerifEmail } from "@/lib/auth/verifEmail";
 import { redirect } from "next/navigation";
 

@@ -7,13 +7,24 @@ import RecurringCard from "@/components/dashboard/invoice/RecurringCard";
 import TaxNoteCard from "@/components/dashboard/invoice/TaxNoteCard";
 import { ProfileDropdown } from "@/components/dashboard/ProfileDropdown";
 import SearchBar from "@/components/dashboard/SearchBar";
+import { authGet } from "@/lib/auth/server-api";
 import { getSession } from "@/lib/auth/session";
+import { DummyClient, DummyProduct } from "@/lib/definitions";
+import { ClientDetails, ProductDetails } from "@/lib/types";
 import { redirect } from "next/navigation";
 
 export default async function NewInvoicePage() {
   const session = await getSession();
 
   if (!session) return redirect('/sign-in');
+
+  // const resClients = await authGet<ClientDetails[]>('/client');
+  // const defaultClient = resClients.ok ? (resClients.data[0] ?? null) : null;
+  // const myClients = resClients.ok ? resClients.data : null;
+  const defaultClient = DummyClient[0];
+  const myClients = DummyClient;
+  const defaultProduct = DummyProduct[0];
+  const myProducts = DummyProduct;
 
   return (
     <div className="px-11 py-6 text-2xl space-y-5">
@@ -33,8 +44,14 @@ export default async function NewInvoicePage() {
 
       <div className="flex justify-between gap-5">
         <div className="max-w-[63%] w-full space-y-4">
-          <ChooseClientCard />
-          <ChooseProductCard />
+          <ChooseClientCard
+            defaultClient={defaultClient}
+            myClients={myClients}
+          />
+          <ChooseProductCard
+            defaultProduct={defaultProduct}
+            myProducts={myProducts}
+          />
           <TaxNoteCard />
           <RecurringCard />
         </div>
@@ -45,7 +62,9 @@ export default async function NewInvoicePage() {
             <span className="text-[13px] text-muted/90">Diperbarui langsung</span>
           </div>
 
-          <InvoicePreview />
+          <InvoicePreview
+            company={session.company ?? session.fullName}
+          />
         </div>
       </div>
 

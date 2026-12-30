@@ -2,7 +2,7 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { AT, RT, cookieBase, decryptCookie, encryptCookie } from './cookies';
 import { cache } from 'react';
-import { authPost } from './auth-fetch';
+import { authPost } from './server-api';
 
 export async function setSession(t: { accessToken: string; refreshToken: string; expiresIn: number; refreshExpiresIn: number; }) {
   const jar = await cookies();

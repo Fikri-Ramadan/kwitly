@@ -28,7 +28,7 @@ export interface UserAvatarProps {
   fallbackClassName?: string;
 }
 
-export interface CreateInvoice {
+export interface InvoiceDraft {
   issueDate: Date;
   dueDate: Date;
   clientDetails?: ClientDetails | null;

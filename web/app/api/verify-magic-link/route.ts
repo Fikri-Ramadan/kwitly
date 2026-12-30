@@ -1,4 +1,4 @@
-import { authPost } from "@/lib/auth/auth-fetch";
+import { authPost } from "@/lib/auth/server-api";
 import { setSession } from "@/lib/auth/session";
 import { TokenError } from "@/lib/definitions";
 import { safeNext } from "@/lib/utils";

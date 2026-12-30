@@ -161,7 +161,7 @@ function CommandItem({
       data-slot="command-item"
       className={cn(
         "group/command-item relative flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors outline-hidden select-none",
-        "data-selected:bg-emerald-50/90 data-selected:text-foreground",
+        "data-selected:bg-primary-tint/30 data-selected:text-foreground",
         "data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className

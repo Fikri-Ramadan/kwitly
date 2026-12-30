@@ -1,9 +1,14 @@
+'use client';
+
+import { useInvoiceDraft } from "@/app/store/InvoiceDraftStore";
 import { Card } from "@/components/ui/card";
 import { Field, FieldLabel } from "@/components/ui/field";
-import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
-import { Textarea } from "@/components/ui/textarea";
+import { InputGroup, InputGroupInput, InputGroupTextarea } from "@/components/ui/input-group";
 
 export default function TaxNoteCard() {
+  const taxDetails = useInvoiceDraft((s) => s.taxDetails);
+  const setTaxDetails = useInvoiceDraft((s) => s.actions.setTaxDetails);
+
   return (
     <Card className="p-5.5">
 
@@ -22,8 +27,15 @@ export default function TaxNoteCard() {
               <InputGroupInput
                 id="inline-end-input"
                 name="taxPercet"
+                min={0}
                 type="number"
-                defaultValue={11}
+                defaultValue={taxDetails.percent}
+                onChange={(e) => {
+                  setTaxDetails({
+                    ...taxDetails,
+                    percent: Number(e?.target?.value)
+                  });
+                }}
               />
             </InputGroup>
           </Field>
@@ -38,7 +50,13 @@ export default function TaxNoteCard() {
                 id="inline-end-input"
                 name="paymentTerm"
                 type="text"
-                defaultValue={'Transfer BCA, 14 hari'}
+                defaultValue={taxDetails.paymentTerms}
+                onChange={(e) => {
+                  setTaxDetails({
+                    ...taxDetails,
+                    paymentTerms: e?.target?.value
+                  });
+                }}
               />
             </InputGroup>
           </Field>
@@ -48,9 +66,17 @@ export default function TaxNoteCard() {
 
       <div className="flex-1 max-w-full space-y-1">
         <Field>
-          <FieldLabel htmlFor="inline-end-input" className="font-semibold -mb-1">Ketentuan pembayaran</FieldLabel>
+          <FieldLabel htmlFor="inline-end-input" className="font-semibold -mb-1">Catatan untuk klien</FieldLabel>
           <InputGroup className="py-1">
-            <Textarea defaultValue={'Terimakasih atas kerjsamanya.'} />
+            <InputGroupTextarea
+              defaultValue={taxDetails.note}
+              onChange={(e) => {
+                setTaxDetails({
+                  ...taxDetails,
+                  note: e?.target?.value
+                });
+              }}
+            />
           </InputGroup>
         </Field>
       </div>

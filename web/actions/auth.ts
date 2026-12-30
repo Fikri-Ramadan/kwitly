@@ -1,6 +1,6 @@
 'use server';
 
-import { authPost } from "@/lib/auth/auth-fetch";
+import { authPost } from "@/lib/auth/server-api";
 import { removeSession, setSession } from "@/lib/auth/session";
 import { deleteVerifEmail, setVerifEmail } from "@/lib/auth/verifEmail";
 import { FormState } from "@/lib/types";
