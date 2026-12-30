@@ -93,7 +93,7 @@ async function request<T>(
   }
 }
 
-export function authPost<T>(path: string, body: unknown) {
+export function apiPost<T>(path: string, body: unknown) {
   return request<T>(path, { method: 'POST', body });
 }
 

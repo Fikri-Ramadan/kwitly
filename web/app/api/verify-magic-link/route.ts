@@ -1,4 +1,4 @@
-import { authPost } from "@/lib/auth/server-api";
+import { apiPost } from "@/lib/auth/server-api";
 import { setSession } from "@/lib/auth/session";
 import { TokenError } from "@/lib/definitions";
 import { safeNext } from "@/lib/utils";
@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const res = await authPost<{
+    const res = await apiPost<{
       accessToken: string; refreshToken: string; expiresIn: number; refreshExpiresIn: number;
     }>(`/auth/verify-magic-link`, { token });
 

@@ -1,6 +1,6 @@
 'use server';
 
-import { authPost } from "@/lib/auth/server-api";
+import { apiPost } from "@/lib/auth/server-api";
 import { removeSession, setSession } from "@/lib/auth/session";
 import { deleteVerifEmail, setVerifEmail } from "@/lib/auth/verifEmail";
 import { FormState } from "@/lib/types";
@@ -39,7 +39,7 @@ export async function signUp(formData: FormData): Promise<FormState> {
     };
   }
 
-  const res = await authPost('/auth/register', {
+  const res = await apiPost('/auth/register', {
     name: rawData.name,
     company: rawData.company,
     email: rawData.email,
@@ -73,7 +73,7 @@ export async function signIn(formData: FormData): Promise<FormState> {
     };
   }
 
-  const res = await authPost<{
+  const res = await apiPost<{
     accessToken: string; refreshToken: string; expiresIn: number; refreshExpiresIn: number;
   }>('/auth/login', {
     email: rawData.email,
@@ -107,7 +107,7 @@ export async function forgotPassword(formData: FormData): Promise<FormState> {
     };
   }
 
-  const res = await authPost('/auth/forgot-password', {
+  const res = await apiPost('/auth/forgot-password', {
     email
   });
 
@@ -133,7 +133,7 @@ export async function resetPassword(formData: FormData, token: string): Promise<
     };
   }
 
-  const res = await authPost('/auth/reset-password', {
+  const res = await apiPost('/auth/reset-password', {
     token, password
   });
 
@@ -145,7 +145,7 @@ export async function resetPassword(formData: FormData, token: string): Promise<
 }
 
 export async function verifyEmail(token: string): Promise<FormState> {
-  const res = await authPost<{ seconds: number; }>('/auth/verify-email', {
+  const res = await apiPost<{ seconds: number; }>('/auth/verify-email', {
     token
   });
 
@@ -160,7 +160,7 @@ export async function verifyEmail(token: string): Promise<FormState> {
 }
 
 export async function resendVerificationMail(email: string): Promise<ResendResult> {
-  const res = await authPost<{ seconds: number; alreadyVerified: boolean; }>('/auth/send-mail', {
+  const res = await apiPost<{ seconds: number; alreadyVerified: boolean; }>('/auth/send-mail', {
     type: "EMAIL_VERIFY",
     email
   });
@@ -190,7 +190,7 @@ export async function requestMagicLink(formData: FormData, next?: string): Promi
     };
   }
 
-  const res = await authPost(`/auth/magic-link?next=${next}`, {
+  const res = await apiPost(`/auth/magic-link?next=${next}`, {
     email
   });
 
