@@ -11,7 +11,6 @@ import { useInvoiceDraft } from "@/app/store/InvoiceDraftStore";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/ui/command";
 import { Check, Plus, UserPlus } from "lucide-react";
-import { DummyClient } from "@/lib/definitions";
 import { toast } from "@/components/ui/toast";
 
 type Props = {
@@ -162,6 +161,7 @@ function PopoverClient() {
 
 function CommandBox({ setOpen }: { setOpen: (open: boolean) => void; }) {
   const myClients = useInvoiceDraft((s) => s.myClients);
+
   return (
     <div className="flex flex-col gap-4 text-foreground">
       <Command className="w-132" >
@@ -183,7 +183,6 @@ function CommandBox({ setOpen }: { setOpen: (open: boolean) => void; }) {
             }
           </CommandGroup>
         </CommandList>
-        <CommandGroup />
         <CommandSeparator />
         <CommandGroup>
           <div className="px-3 py-1.5 flex items-center justify-between">

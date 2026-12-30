@@ -33,6 +33,7 @@ export interface InvoiceDraft {
   dueDate: Date;
   clientDetails?: ClientDetails | null;
   myClients: ClientDetails[];
+  myProducts: CategoryDetails[];
   items?: ProductItem[] | null;
   taxDetails: TaxDetails;
   recurringDetails?: {
@@ -46,6 +47,7 @@ export interface InvoiceDraft {
     setClient: (client: ClientDetails) => void;
     setDefaultClient: (client: ClientDetails) => void;
     setMyClients: (clients: ClientDetails[]) => void;
+    setMyProducts: (products: CategoryDetails[]) => void;
     setItems: (items: ProductItem[]) => void;
     updateItem: (item: ProductItem) => void;
     removeItem: (itemId: string) => void;
@@ -66,6 +68,7 @@ export interface ClientDetails {
 export interface CategoryDetails {
   id: string;
   name: string;
+  products: ProductDetails[]
 }
 
 export interface ProductDetails {
@@ -73,7 +76,6 @@ export interface ProductDetails {
   name: string;
   price: number;
   description?: string;
-  category: CategoryDetails
 }
 
 export interface ProductItem extends ProductDetails {

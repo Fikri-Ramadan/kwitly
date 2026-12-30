@@ -6,6 +6,7 @@ const useStore = create<InvoiceDraft>((set, get) => ({
   issueDate: new Date(),
   dueDate: new Date(),
   myClients: [],
+  myProducts: [],
   taxDetails: {
     percent: 11,
     paymentTerms: '',
@@ -36,6 +37,11 @@ const useStore = create<InvoiceDraft>((set, get) => ({
     setMyClients: (clients) => {
       set(() => ({
         myClients: clients
+      }));
+    },
+    setMyProducts: (products) => {
+      set(() => ({
+        myProducts: products
       }));
     },
     setDefaultClient: (client) => {

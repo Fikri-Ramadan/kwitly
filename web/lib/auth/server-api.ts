@@ -6,7 +6,6 @@ import { AT, decryptCookie } from './cookies';
 
 export type ApiResult<T> =
   | { ok: true; data: T }
-  | { ok: false; status: number; message: string;  }
   | { ok: false; status: number; message: string; seconds?: number };
 
 type Params = Record<string, string | number | boolean | null | undefined>;

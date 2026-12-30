@@ -10,7 +10,7 @@ import SearchBar from "@/components/dashboard/SearchBar";
 import { authGet } from "@/lib/auth/server-api";
 import { getSession } from "@/lib/auth/session";
 import { DummyClient, DummyProduct } from "@/lib/definitions";
-import { ClientDetails, ProductDetails } from "@/lib/types";
+import { CategoryDetails, ClientDetails, ProductDetails } from "@/lib/types";
 import { redirect } from "next/navigation";
 
 export default async function NewInvoicePage() {
@@ -21,9 +21,14 @@ export default async function NewInvoicePage() {
   // const resClients = await authGet<ClientDetails[]>('/client');
   // const defaultClient = resClients.ok ? (resClients.data[0] ?? null) : null;
   // const myClients = resClients.ok ? resClients.data : null;
+
+  // const  resProducts = await authGet<CategoryDetails[]>('/category');
+  // const defaultProduct = resProducts.ok ? (resProducts.data[0].products[0] ?? null) : null;
+  // const myProducts = resProducts.ok ? resProducts.data : null;
+
   const defaultClient = DummyClient[0];
   const myClients = DummyClient;
-  const defaultProduct = DummyProduct[0];
+  const defaultProduct = DummyProduct[0].products[0];
   const myProducts = DummyProduct;
 
   return (

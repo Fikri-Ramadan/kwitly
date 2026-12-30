@@ -63,7 +63,7 @@ export default function InvoicePreview({company}: {company: string}) {
         <div className="flex flex-col gap-2">
           {
             items?.map((item, index) => (
-              <div key={`product-${index}`} className="flex justify-between">
+              <div key={`product-${index}`} className="flex justify-between gap-2">
                 <span className="text-xs">{item.name + ' x ' + item.qty}</span>
                 <span className="text-xs">{formatCurrency(item.qty * item.price, 1)}</span>
               </div>

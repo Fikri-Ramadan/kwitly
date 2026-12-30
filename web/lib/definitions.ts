@@ -1,5 +1,5 @@
 import { Box, LayoutDashboard, RefreshCw, SquareText, UsersRound } from 'lucide-react';
-import { ClientDetails, ProductDetails } from './types';
+import { CategoryDetails, ClientDetails } from './types';
 
 export const NAV_LINKS = [
   { label: 'Fitur', href: '/#fitur' },
@@ -116,62 +116,55 @@ export const DummyClient: ClientDetails[] = [
     paymentTermDays: 30,
     paymentMethod: 'Virtual Account Mandiri',
   },
-]
+];
 
-export const DummyProduct: ProductDetails[] = [
-  // Kategori 1: Jasa (2 produk)
+export const DummyProduct: CategoryDetails[] = [
   {
-    id: 'product-1',
-    name: 'Hack Nasa with html',
-    price: 1_000_000,
-    description: 'hacking nasa with only HTML XD',
-    category: {
-      id: 'category-1',
-      name: 'Jasa',
-    },
+    id: 'category-1',
+    name: 'Jasa',
+    products: [
+      {
+        id: 'product-1',
+        name: 'Hack Nasa with html',
+        price: 1_000_000,
+        description: 'hacking nasa with only HTML XD',
+      },
+      {
+        id: 'product-2',
+        name: 'Jasa Pembuatan Landing Page',
+        price: 2_500_000,
+        description: 'Desain dan slicing UI responsif menggunakan Next.js & Tailwind CSS',
+      },
+    ],
   },
   {
-    id: 'product-2',
-    name: 'Jasa Pembuatan Landing Page',
-    price: 2_500_000,
-    description: 'Desain dan slicing UI responsif menggunakan Next.js & Tailwind CSS',
-    category: {
-      id: 'category-1',
-      name: 'Jasa',
-    },
-  },
-
-  // Kategori 2: Produk Digital (2 produk)
-  {
-    id: 'product-3',
-    name: 'Template Dashboard Admin Pro',
-    price: 450_000,
-    description: 'Source code lengkap dashboard manajemen invoice siap pakai',
-    category: {
-      id: 'category-2',
-      name: 'Produk Digital',
-    },
+    id: 'category-2',
+    name: 'Produk Digital',
+    products: [
+      {
+        id: 'product-3',
+        name: 'Template Dashboard Admin Pro',
+        price: 450_000,
+        description: 'Source code lengkap dashboard manajemen invoice siap pakai',
+      },
+      {
+        id: 'product-4',
+        name: 'UI Kit Komponen React',
+        price: 300_000,
+        description: 'Kumpulan 50+ komponen reusable berbasis TypeScript',
+      },
+    ],
   },
   {
-    id: 'product-4',
-    name: 'UI Kit Komponen React',
-    price: 300_000,
-    description: 'Kumpulan 50+ komponen reusable berbasis TypeScript',
-    category: {
-      id: 'category-2',
-      name: 'Produk Digital',
-    },
-  },
-
-  // Kategori 3: Konsultasi (1 produk)
-  {
-    id: 'product-5',
-    name: 'Audit Performa & Keamanan Web',
-    price: 1_500_000,
-    description: 'Pengecekan menyeluruh kecepatan aplikasi dan celah keamanan API',
-    category: {
-      id: 'category-3',
-      name: 'Konsultasi',
-    },
+    id: 'category-3',
+    name: 'Konsultasi',
+    products: [
+      {
+        id: 'product-5',
+        name: 'Audit Performa & Keamanan Web',
+        price: 1_500_000,
+        description: 'Pengecekan menyeluruh kecepatan aplikasi dan celah keamanan API',
+      },
+    ],
   },
 ];

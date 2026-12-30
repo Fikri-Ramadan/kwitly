@@ -13,7 +13,8 @@ export class CategoryService {
 
   async findCategoriesByUserId(userId: string) {
     return await this.prisma.category.findMany({
-      where: { userId, deletedAt: null }
+      where: { userId, deletedAt: null },
+      include: { products: true }
     });
   }
 
